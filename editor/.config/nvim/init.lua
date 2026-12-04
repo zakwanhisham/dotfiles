@@ -3,7 +3,6 @@ vim.opt.breakindent = true
 vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus"
 vim.opt.completeopt = "menuone,noselect,preview,noinsert,fuzzy"
 vim.opt.expandtab = true
-vim.opt.guicursor = ""
 vim.opt.ignorecase = true
 vim.opt.inccommand = "split"
 vim.opt.scrolloff = 12
@@ -49,6 +48,7 @@ vim.keymap.set("n", "n", "'Nn'[v:searchforward].'zv'", { expr = true, desc = "Ne
 vim.keymap.set({ "x", "o" }, "n", "'Nn'[v:searchforward]", { expr = true, desc = "Next Search Result" })
 vim.keymap.set("n", "N", "'nN'[v:searchforward].'zv'", { expr = true, desc = "Prev Search Result" })
 vim.keymap.set({ "x", "o" }, "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
+
 nmap("<leader>z", function() require("mini.misc").zoom() end, "Zoom")
 nmap("<leader>tw", function() MiniTrailspace.trim() end, "Whitespace")
 nmap("<leader>tl", function() MiniTrailspace.trim_last_lines() end, "Last lines")
