@@ -48,7 +48,6 @@ vim.keymap.set("n", "n", "'Nn'[v:searchforward].'zv'", { expr = true, desc = "Ne
 vim.keymap.set({ "x", "o" }, "n", "'Nn'[v:searchforward]", { expr = true, desc = "Next Search Result" })
 vim.keymap.set("n", "N", "'nN'[v:searchforward].'zv'", { expr = true, desc = "Prev Search Result" })
 vim.keymap.set({ "x", "o" }, "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
-
 nmap("<leader>z", function() require("mini.misc").zoom() end, "Zoom")
 nmap("<leader>tw", function() MiniTrailspace.trim() end, "Whitespace")
 nmap("<leader>tl", function() MiniTrailspace.trim_last_lines() end, "Last lines")
@@ -104,6 +103,7 @@ now(function()
     vim.g.gruvbox_material_background = "hard"
     vim.g.gruvbox_material_foreground = "original"
     vim.g.gruvbox_material_disable_italic_comment = 1
+    vim.g.gruvbox_material_float_style = "dim"
     vim.g.gruvbox_material_better_performance = 1
 
     vim.cmd.colorscheme("gruvbox-material")
