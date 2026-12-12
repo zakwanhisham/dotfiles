@@ -68,7 +68,7 @@ nmap("<c-l>", "<cmd>TmuxNavigateRight<cr>", "Navigate Right")
 nmap("<c-\\>", "<cmd>TmuxNavigatePrevious<cr>", "Navigate Previous")
 nmap("-", "<cmd>Oil<cr>", "Oil")
 
-vim.api.nvim_create_autocmd("TextYankPost", { pattern = "*", callback = function() vim.hl.on_yank {} end })
+vim.api.nvim_create_autocmd("TextYankPost", { pattern = "*", callback = function() vim.hl.hl_op {} end })
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "fugitive", "fugitiveblame", "git", "help", "qf", "term", "nvim-undotree", "nvim-pack" },
     callback = function(event)
