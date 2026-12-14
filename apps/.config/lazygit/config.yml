@@ -284,7 +284,7 @@ git:
 # Periodic update checks
 update:
   # One of: 'prompt' (default) | 'background' | 'never'
-  method: prompt
+  method: never
   # Period in days between update checks
   days: 14
 # Background refreshes
