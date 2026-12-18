@@ -176,7 +176,7 @@ later(function()
                     "%=",
                     { hl = "MiniStatuslineModeNormal", strings = { "%{FugitiveStatusline()}" } },
                     { hl = "MiniStatuslineModeNormal", strings = { statusline.section_diff { trunc_width = 75 } } },
-                    { hl = "MiniStatuslineModeNormal", strings = { statusline.section_location { trunc_width = 75 } } },
+                    { hl = "MiniStatuslineModeNormal", strings = { statusline.section_location { trunc_width = 500 } } },
                 }
             end,
             inactive = function()
