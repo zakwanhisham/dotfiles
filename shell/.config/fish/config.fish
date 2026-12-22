@@ -47,7 +47,7 @@ abbr mkdir "mkdir -pv"
 abbr mv "mv -iv"
 abbr rm "rm -iv"
 abbr tree "tree -a -I \"*.git\" -C"
-abbr vim "nvim"
+abbr vi "nvim"
 
 # Config
 abbr alarc "nvim $HOME/.config/alacritty/alacritty.toml"
