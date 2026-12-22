@@ -27,10 +27,9 @@ vim.opt.updatetime = 250
 vim.opt.wildmode = "longest:full,full"
 vim.opt.wrap = false
 vim.opt.writebackup = false
-
+vim.opt.number = true
+vim.opt.relativenumber = true
 vim.diagnostic.config { underline = false }
-
-local function nmap(keys, func, desc) vim.keymap.set("n", keys, func, { desc = desc }) end
 
 vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 vim.keymap.set({ "n", "x" }, "<esc>", "<cmd>nohlsearch<cr><esc>", { desc = "Escape and clear hlsearch" })
@@ -48,6 +47,7 @@ vim.keymap.set("n", "n", "'Nn'[v:searchforward].'zv'", { expr = true, desc = "Ne
 vim.keymap.set({ "x", "o" }, "n", "'Nn'[v:searchforward]", { expr = true, desc = "Next Search Result" })
 vim.keymap.set("n", "N", "'nN'[v:searchforward].'zv'", { expr = true, desc = "Prev Search Result" })
 vim.keymap.set({ "x", "o" }, "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
+local function nmap(keys, func, desc) vim.keymap.set("n", keys, func, { desc = desc }) end
 nmap("<leader>z", function() require("mini.misc").zoom() end, "Zoom")
 nmap("<leader>tw", function() MiniTrailspace.trim() end, "Whitespace")
 nmap("<leader>tl", function() MiniTrailspace.trim_last_lines() end, "Last lines")
