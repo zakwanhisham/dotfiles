@@ -29,6 +29,7 @@ vim.opt.wrap = false
 vim.opt.writebackup = false
 vim.opt.number = true
 vim.opt.relativenumber = true
+
 vim.diagnostic.config { underline = false }
 
 vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
@@ -47,6 +48,7 @@ vim.keymap.set("n", "n", "'Nn'[v:searchforward].'zv'", { expr = true, desc = "Ne
 vim.keymap.set({ "x", "o" }, "n", "'Nn'[v:searchforward]", { expr = true, desc = "Next Search Result" })
 vim.keymap.set("n", "N", "'nN'[v:searchforward].'zv'", { expr = true, desc = "Prev Search Result" })
 vim.keymap.set({ "x", "o" }, "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
+
 local function nmap(keys, func, desc) vim.keymap.set("n", keys, func, { desc = desc }) end
 nmap("<leader>z", function() require("mini.misc").zoom() end, "Zoom")
 nmap("<leader>tw", function() MiniTrailspace.trim() end, "Whitespace")
@@ -170,17 +172,15 @@ later(function()
             active = function()
                 vim.cmd.highlight("MiniStatuslineModeNormal gui=NONE")
                 return statusline.combine_groups {
-                    "%<",
-                    { hl = "MiniStatuslineModeNormal", strings = { statusline.section_filename { trunc_width = 140 } } },
+                    { hl = "MiniStatuslineModeNormal", strings = { statusline.section_filename { trunc_width = 75 } } },
                     { hl = "MiniStatuslineModeNormal", strings = { statusline.section_diagnostics { trunc_width = 75 } } },
                     "%=",
                     { hl = "MiniStatuslineModeNormal", strings = { "%{FugitiveStatusline()}" } },
                     { hl = "MiniStatuslineModeNormal", strings = { statusline.section_diff { trunc_width = 75 } } },
-                    { hl = "MiniStatuslineModeNormal", strings = { statusline.section_location { trunc_width = 500 } } },
                 }
             end,
             inactive = function()
-                return statusline.combine_groups { "%<", { hl = "MiniStatuslineInactive", strings = { statusline.section_filename { trunc_width = 140 } } } }
+                return statusline.combine_groups { "%<", { hl = "MiniStatuslineInactive", strings = { statusline.section_filename { trunc_width = 75 } } } }
             end,
         },
         use_icons = false,
